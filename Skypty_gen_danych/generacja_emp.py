@@ -16,7 +16,7 @@ with open('employees.csv', mode='w', newline='', encoding='utf-8') as file:
         surname = fake.last_name()
         date_of_birth = fake.date_of_birth(minimum_age=20, maximum_age=95)
         account = fake.iban()
-        base_salary = fake.random_int(7000, 100000)
+        base_salary = fake.random_int(7000, 25000)
         prov = 0
             
         writer.writerow([id_emp, name, surname, date_of_birth, account, base_salary, prov])
