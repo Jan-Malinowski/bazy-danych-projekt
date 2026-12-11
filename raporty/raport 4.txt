@@ -1,0 +1,101 @@
+Raport 4
+
+-poprawiono daty w tabeli transactions tak aby zgadzały się z tabelą history
+
+-uzupełniono kolumnę cost w tabeli transactions tak aby zgadzała się z pozostałymi danymi:
+UPDATE transactions t
+JOIN stock_history h
+    ON t.ticker = h.ticker
+   AND DATE(t.trans_time) = h.price_date
+SET t.cost = t.stock_amm * h.price
+WHERE t.id_trans > 0;
+
+-uzupełniono kolumnę prov w tabeli employees na podstawie danych z tabeli transactions tak aby poprawnie odzwierciedlała aktualny stan bazy danych:
+UPDATE employees e
+LEFT JOIN (
+    SELECT 
+        id_emp, 
+        SUM(ROUND(GREATEST(cost * 0.0039, 5.00), 2)) AS suma_prowizji
+    FROM transactions
+    WHERE cost > 0
+    GROUP BY id_emp
+) t ON e.id_emp = t.id_emp
+SET e.prov = COALESCE(t.suma_prowizji, 0);
+
+-zmieniono wartości w kolumnie base_salary tabeli employees
+
+-utworzono pierwszy trigger bazy danych, który zostaje wywołany przed każdym dopisaniem danych do tabeli transactions. Trigger w nowych wierszach uzupełnia kolumnę cost, tak aby zgadzała się z resztą danych oraz aktualizuje wartość w kolumnie prov odpowiedniego pracownika:
+CREATE FUNCTION oblicz_koszt_transakcji(
+    p_ticker VARCHAR(10),
+    p_stock_amm INT,
+    p_trans_time TIMESTAMP
+)
+RETURNS DECIMAL(10, 2)
+READS SQL DATA
+BEGIN
+    DECLARE v_price DECIMAL(12, 2) DEFAULT NULL;
+    DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_price = NULL;
+
+    SELECT price
+    INTO v_price
+    FROM History
+    WHERE ticker = p_ticker
+      AND price_date = DATE(p_trans_time)
+    LIMIT 1;
+
+    IF v_price IS NULL THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Brak ceny w tabeli History dla podanego tickera i daty';
+    END IF;
+
+    RETURN ROUND(p_stock_amm * v_price, 2);
+END //
+
+CREATE TRIGGER trg_transactions_before_insert
+BEFORE INSERT ON Transactions
+FOR EACH ROW
+BEGIN
+    -- Uzupełnienie kosztu transakcji na podstawie tabeli History
+    SET NEW.cost = oblicz_koszt_transakcji(NEW.ticker, NEW.stock_amm, NEW.trans_time);
+
+    -- Doliczenie prowizji pracownikowi
+    UPDATE Employees
+    SET prov = COALESCE(prov, 0) + GREATEST(ROUND(NEW.cost * 0.0039, 2), 5.00)
+    WHERE id_emp = NEW.id_emp;
+END //
+
+-dodano funkcję wyliczającą aktualny obrót pracownika w firmie:
+CREATE FUNCTION obrot_pracownika(p_id_emp INT)
+RETURNS DECIMAL(14, 2)
+READS SQL DATA
+BEGIN
+    DECLARE v_obrot DECIMAL(14, 2);
+
+    SELECT COALESCE(SUM(cost), 0.00)
+    INTO v_obrot
+    FROM Transactions
+    WHERE id_emp = p_id_emp;
+
+    RETURN v_obrot;
+END //
+
+-dodano funkcje obliczającą aktualną wartość portfela wybranego klienta:
+CREATE FUNCTION wartosc_portfela_klienta(p_id_clt INT)
+RETURNS DECIMAL(14, 2)
+READS SQL DATA
+BEGIN
+    DECLARE v_wartosc DECIMAL(14, 2);
+
+    SELECT COALESCE(SUM(
+        CASE
+            WHEN t.trans_type = 0 THEN t.stock_amm * s.curr_price
+            ELSE -t.stock_amm * s.curr_price
+        END
+    ), 0.00)
+    INTO v_wartosc
+    FROM Transactions t
+    JOIN Stocks s ON t.ticker = s.ticker
+    WHERE t.id_clt = p_id_clt;
+
+    RETURN v_wartosc;
+END //
