@@ -80,6 +80,31 @@ LOCK TABLES `employees` WRITE;
 INSERT INTO `employees` VALUES (1,'Konrad','Dąbrowicz','1964-09-11','PL33596176994365104726961945',24324.00,31.78),(2,'Emil','Andryszczyk','1938-02-24','PL57537766547371138014257994',10760.00,30.53),(3,'Kalina','Gajzler','2000-10-01','PL44773785166926900962393076',14057.00,63.38),(4,'Paweł','Głuszko','1956-02-23','PL85102868609839340663571156',16044.00,116.14),(5,'Eryk','Pilarek','2001-07-17','PL67393386638259534652432074',17794.00,100.86),(6,'Stefan','Kanarek','1935-07-21','PL26499979624588555693116428',13739.00,38.54),(7,'Jan','Smyl','1953-11-05','PL14867916853538264228121813',9402.00,182.18),(8,'Tola','Marach','1988-03-11','PL32254153315826719993424234',21741.00,15.00),(9,'Radosław','Wawszczyk','1968-10-02','PL02916393208550616640350472',18320.00,157.82),(10,'Patryk','Gasek','1970-06-03','PL39813533815627283621296012',18620.00,10.01),(11,'Dominik','Chabior','1991-03-20','PL08341218589851175718198253',13574.00,269.54),(12,'Patryk','Prażmo','1963-06-29','PL47850259328702167808299149',10853.00,232.15),(13,'Alan','Piestrzeniewicz','1980-06-15','PL14435131131669985114093084',21573.00,78.91),(14,'Malwina','Dybał','2000-07-29','PL86305762614775488501951515',22060.00,62.95),(15,'Apolonia','Wylegała','1988-04-25','PL26895636397830023588740601',13475.00,57.48),(16,'Justyna','Gasz','1953-11-02','PL10640752492721864230829704',20090.00,264.12),(17,'Bianka','Staniczek','1944-06-03','PL50886211779116594390933051',16015.00,193.48),(18,'Lidia','Franc','1991-11-23','PL58742278588295096192018609',21625.00,49.49),(19,'Kamil','Groborz','1931-05-03','PL28250852095496188655104509',13474.00,23.23),(20,'Juliusz','Piersa','1938-12-30','PL16830239215755605526684597',15402.00,11.59),(21,'Kamila','Filak','1955-10-20','PL20980580195905376850273856',18203.00,288.30),(22,'Konstanty','Jędrak','1970-12-06','PL37066977511465356268514645',23034.00,33.11),(23,'Wojciech','Wołczyk','1996-09-22','PL09142927570067441042119856',24962.00,206.74),(24,'Gabriel','Kamyk','1985-06-18','PL49881074480861164651597943',9973.00,131.89),(25,'Leon','Glazik','2006-06-28','PL12893793415031222909890078',20219.00,68.26),(26,'Dawid','Kociemba','1986-09-04','PL86533819327657961107613632',9835.00,211.35),(27,'Emil','Smagacz','1982-03-23','PL93857841030478953148261872',18959.00,98.92),(28,'Sara','Stachewicz','1939-08-28','PL69339868469976812929721138',22710.00,180.88),(29,'Damian','Galuba','1987-07-05','PL20306311567803140912276053',14020.00,136.51),(30,'Bartek','Szczesiak','1993-07-19','PL72514165463007915387067308',22750.00,86.32),(31,'Witold','Szczepaniec','2004-09-19','PL31811944362086474406306910',9646.00,93.23),(32,'Karol','Gorzelańczyk','1937-05-06','PL72164705961244145939055630',17377.00,195.89),(33,'Maciej','Kuncewicz','1980-08-23','PL03179201567023887427240074',23652.00,283.31),(34,'Łukasz','Dziewit','1985-05-04','PL40122145798959569966777578',15160.00,50.33),(35,'Karina','Brach','1968-05-04','PL14370112138024229364264700',12537.00,358.20),(36,'Anastazja','Ficner','1999-11-24','PL94717647391688037668435311',22183.00,161.92),(37,'Gaja','Korzeniak','1961-12-06','PL10926213364606978846751659',19921.00,372.77),(38,'Jerzy','Fiedler','1936-09-26','PL84972161573680007321860704',22720.00,95.84),(39,'Stanisław','Czupryna','1992-05-18','PL71534962754352617345723194',18960.00,37.46),(40,'Rozalia','Mądrzyk','1943-04-03','PL19693954665462301087431084',14659.00,648.24),(41,'Oskar','Machowiak','1936-02-10','PL25635530108622425908078038',23798.00,99.88),(42,'Dariusz','Gierat','1974-08-29','PL90279208682639729450615363',24518.00,126.65),(43,'Cyprian','Maćków','1975-08-22','PL76904204034637587518660871',14203.00,108.64),(44,'Natasza','Przybyś','1999-06-27','PL53682675632563722844014996',23046.00,171.02),(45,'Marcelina','Mleczek','1982-01-04','PL60525725880679747040461444',10194.00,39.48),(46,'Kaja','Gryta','1998-07-05','PL46796660243565563825161037',22783.00,49.13),(47,'Dagmara','Chlebek','1993-02-04','PL12160463336423032495638227',15340.00,118.60),(48,'Anna Maria','Broszkiewicz','1953-11-26','PL83185568513847592556263361',18321.00,33.79),(49,'Justyna','Czuryło','1999-01-05','PL13065798428959748870102018',10885.00,8.72),(50,'Ignacy','Zachwieja','1976-05-25','PL63504147919832432972434560',18897.00,19.35);
 /*!40000 ALTER TABLE `employees` ENABLE KEYS */;
 UNLOCK TABLES;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb4 */ ;
+/*!50003 SET character_set_results = utf8mb4 */ ;
+/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
+DELIMITER ;;
+/*!50003 CREATE*/ /*!50017 DEFINER=`root`@`localhost`*/ /*!50003 TRIGGER `trg_employees_before_insert` BEFORE INSERT ON `employees` FOR EACH ROW BEGIN
+    DECLARE v_avg_salary DECIMAL(10, 2);
+
+    SELECT AVG(base_salary)
+    INTO v_avg_salary
+    FROM employees;
+
+    IF v_avg_salary IS NOT NULL THEN
+        SET NEW.base_salary = ROUND(v_avg_salary * 0.6, 2);
+    END IF;
+END */;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
 
 --
 -- Table structure for table `stock_history`
@@ -137,6 +162,33 @@ LOCK TABLES `stocks` WRITE;
 INSERT INTO `stocks` VALUES ('AAL','American Airlines Group Inc.',14.15,197),('AAPL','Apple Inc.',238.96,207),('ADI','Analog Devices, Inc.',223.46,466),('AMAT','Applied Materials, Inc.',177.98,575),('AMD','Advanced Micro Devices, Inc.',147.70,362),('AMZN','Amazon.com, Inc.',209.64,658),('ANT','Anthropic, PBC',86.89,482),('AVGO','Broadcom Inc.',170.32,579),('BABA','Alibaba Group Holding',88.99,38),('BMNR','Bitmine Immersion Technologies',3.36,141),('CRWV','CoreWeave, Inc.',63.85,355),('DELL','Dell Technologies Inc.',135.71,604),('DIS','The Walt Disney Company',118.16,482),('F','Ford Motor Company',10.94,762),('GEV','GE Vernova Inc.',325.00,71),('GOOGL','Alphabet Inc. (Klasa A)',182.40,24),('GRAB','Grab Holdings Limited',4.90,356),('HL','Hecla Mining Company',6.03,287),('INSM','Insmed Incorporated',70.91,250),('INTC','Intel Corporation',25.07,788),('IREN','IREN Limited',11.63,495),('KO','The Coca-Cola Company',63.93,829),('LLY','Eli Lilly and Company',755.47,863),('LRCX','Lam Research Corporation',75.01,756),('META','Meta Platforms, Inc.',575.24,125),('MRVL','Marvell Technology, Inc.',92.80,592),('MSFT','Microsoft Corporation',430.96,932),('MSTR','Strategy (MicroStrategy)',397.75,616),('MU','Micron Technology, Inc.',105.02,529),('NBIS','Nebius Group N.V.',28.55,764),('NFLX','Netflix, Inc.',853.19,656),('NIO','NIO Inc.',4.71,103),('NOK','Nokia Oyj',4.87,995),('NVDA','NVIDIA Corporation',145.77,268),('O','Realty Income Corporation',57.54,186),('ORCL','Oracle Corporation',185.76,672),('PFE','Pfizer Inc.',26.07,150),('PLTR','Palantir Technologies Inc.',65.58,842),('PLUG','Plug Power Inc.',2.33,627),('PYPL','PayPal Holdings, Inc.',83.62,889),('RIG','Transocean Ltd.',4.08,393),('SNDK','Sandisk Corporation',55.84,181),('SPCX','Space Exploration Technologies Corp. (SpaceX)',216.51,781),('STLA','Stellantis N.V.',13.72,971),('TSLA','Tesla, Inc.',337.85,504),('V','Visa Inc.',304.09,170),('VALE','Vale S.A.',10.11,390),('WMT','Walmart Inc.',90.77,848),('WULF','TeraWulf Inc.',6.93,309),('XOM','ExxonMobil Corporation',117.08,651);
 /*!40000 ALTER TABLE `stocks` ENABLE KEYS */;
 UNLOCK TABLES;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb4 */ ;
+/*!50003 SET character_set_results = utf8mb4 */ ;
+/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
+DELIMITER ;;
+/*!50003 CREATE*/ /*!50017 DEFINER=`root`@`localhost`*/ /*!50003 TRIGGER `trg_stocks_after_update_price` AFTER UPDATE ON `stocks` FOR EACH ROW BEGIN
+    DECLARE v_next_id VARCHAR(255);
+
+    IF OLD.curr_price <> NEW.curr_price THEN
+        SELECT CAST(COALESCE(MAX(CAST(ticker_id AS UNSIGNED)), 0) + 1 AS CHAR)
+        INTO v_next_id
+        FROM stock_history
+        WHERE ticker_id REGEXP '^[0-9]+$';
+
+        INSERT INTO stock_history (ticker_id, ticker, price_date, price)
+        VALUES (v_next_id, UPPER(OLD.ticker), CURRENT_TIMESTAMP, OLD.curr_price);
+    END IF;
+END */;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
 
 --
 -- Table structure for table `transactions`
@@ -205,6 +257,79 @@ DELIMITER ;
 --
 -- Dumping routines for database 'dom_maklerski'
 --
+/*!50003 DROP FUNCTION IF EXISTS `najwiekszy_wzrost_dnia` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb4 */ ;
+/*!50003 SET character_set_results = utf8mb4 */ ;
+/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
+DELIMITER ;;
+CREATE DEFINER=`root`@`localhost` FUNCTION `najwiekszy_wzrost_dnia`(p_data DATE) RETURNS varchar(150) CHARSET utf8mb4 COLLATE utf8mb4_unicode_ci
+    READS SQL DATA
+BEGIN
+    DECLARE v_ticker VARCHAR(50) DEFAULT NULL;
+    DECLARE v_kwota DECIMAL(12, 2);
+    DECLARE v_pct DECIMAL(8, 2);
+    DECLARE CONTINUE HANDLER FOR NOT FOUND BEGIN END;
+
+    WITH dzienne_ceny AS (
+        SELECT
+            ticker,
+            DATE(price_date) AS dzien,
+            price,
+            ROW_NUMBER() OVER (
+                PARTITION BY ticker, DATE(price_date)
+                ORDER BY price_date DESC,
+                         CASE
+                             WHEN ticker_id REGEXP '^[0-9]+$' THEN CAST(ticker_id AS UNSIGNED)
+                             ELSE 0
+                         END DESC,
+                         ticker_id DESC
+            ) AS rn
+        FROM stock_history
+        WHERE DATE(price_date) <= p_data
+    ),
+    ostatnie_w_dniu AS (
+        SELECT ticker, dzien, price
+        FROM dzienne_ceny
+        WHERE rn = 1
+    ),
+    z_poprzednia AS (
+        SELECT
+            ticker,
+            dzien,
+            price AS cena_biezaca,
+            LAG(price) OVER (PARTITION BY ticker ORDER BY dzien) AS cena_poprzednia
+        FROM ostatnie_w_dniu
+    )
+    SELECT
+        ticker,
+        ROUND(cena_biezaca - cena_poprzednia, 2),
+        ROUND(((cena_biezaca - cena_poprzednia) / cena_poprzednia) * 100, 2)
+    INTO v_ticker, v_kwota, v_pct
+    FROM z_poprzednia
+    WHERE dzien = p_data
+      AND cena_poprzednia IS NOT NULL
+      AND cena_biezaca > cena_poprzednia
+    ORDER BY (cena_biezaca - cena_poprzednia) / cena_poprzednia DESC,
+             (cena_biezaca - cena_poprzednia) DESC,
+             ticker ASC
+    LIMIT 1;
+
+    IF v_ticker IS NULL THEN
+        RETURN 'Brak wzrostów lub brak danych z poprzedniego dnia';
+    END IF;
+
+    RETURN CONCAT(v_ticker, ' (+', v_pct, '%, +', v_kwota, ')');
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
 /*!50003 DROP FUNCTION IF EXISTS `oblicz_koszt_transakcji` */;
 /*!50003 SET @saved_cs_client      = @@character_set_client */ ;
 /*!50003 SET @saved_cs_results     = @@character_set_results */ ;
@@ -227,7 +352,7 @@ BEGIN
 
     SELECT price
     INTO v_price
-    FROM History
+    FROM stock_history
     WHERE ticker = p_ticker
       AND price_date = DATE(p_trans_time)
     LIMIT 1;
@@ -314,4 +439,4 @@ DELIMITER ;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-12 11:28:05
+-- Dump completed on 2026-12-17  9:31:54
